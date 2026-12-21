@@ -25,7 +25,7 @@ source:
     target_directory: library_licenses_manual/${{ go_mod_jmespath }}
 
 build:
-  number: 0
+  number: 1
   script:
     env:
       GOPATH: ${{ "${SRC_DIR}" if unix else "%SRC_DIR%" }}
