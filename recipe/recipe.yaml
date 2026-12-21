@@ -10,7 +10,7 @@ context:
   license_ignores: ${{ go_mod }} ${{ go_mod_jmespath }}
   cp: ${{ "copy" if win else "cp" }}
   rm: ${{ "del /s /q" if win else "rm -rf" }}
-  grep: ${{ "grep -iE " if unix else "findstr /r /c:" }}
+  grep: '${{ "grep -iE " if unix else "findstr /r /c:" }}'
 
 package:
   name: go-pmtiles
