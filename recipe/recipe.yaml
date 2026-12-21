@@ -4,10 +4,10 @@ schema_version: 1
 context:
   version: "1.31.2"
   go_mod: github.com/protomaps/go-pmtiles
-  go_bin: ${{ "$PREFIX/bin/pmtiles" if unix else "%LIBRARY_BIN%\\pmtiles.exe" }}
+  go_bin: '${{ "$PREFIX/bin/pmtiles" if unix else "%LIBRARY_BIN%\\pmtiles.exe" }}'
   go_build: go build -v -buildmode=pie -trimpath -modcacherw -ldflags="-X 'main.version=${{ version }}'"
-  go_mod_jsmespath: github.com/jmespath/go-jmespath
-  license_ignores: ${{ go_mod }} ${{ go_mod_jsmespath }}
+  go_mod_jmespath: github.com/jmespath/go-jmespath
+  license_ignores: ${{ go_mod }} ${{ go_mod_jmespath }}
   cp: ${{ "copy" if win else "cp" }}
   rm: ${{ "del /s /q" if win else "rm -rf" }}
   grep: ${{ "grep -iE " if unix else "findstr /r /c:" }}
@@ -22,10 +22,10 @@ source:
     target_directory: ${{ go_mod }}
   - url: https://raw.githubusercontent.com/jmespath/go-jmespath/refs/heads/master/LICENSE
     sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
-    target_directory: library_licenses_manual/${{ go_mod_jsmespath }}
+    target_directory: library_licenses_manual/${{ go_mod_jmespath }}
 
 build:
-  number: 0
+  number: 1
   script:
     env:
       GOPATH: ${{ "${SRC_DIR}" if unix else "%SRC_DIR%" }}
